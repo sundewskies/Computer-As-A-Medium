@@ -7,11 +7,17 @@ MonoImporter:
   - powerupPrefab: {fileID: 4368438917171736124, guid: 179a088c858db8e47bf633bf7fac36f2, type: 3}
   - playerPrefab: {fileID: 6465214131589529892, guid: 2946f3eb6029d8a40b20e03adb96e4fa, type: 3}
   - enemyOnePrefab: {fileID: 8729755512266785908, guid: 57d7aa5182902e24cb707961f14f52d5, type: 3}
+  - enemyTwoPrefab: {fileID: 5455600804760649481, guid: 117ed3d14d4300a42b695b90f1e2c156, type: 3}
   - cloudPrefab: {fileID: 8901978872678414076, guid: 14dd4fa52784c904e83c0650f3eea560, type: 3}
+  - gameOverText: {instanceID: 0}
+  - restartText: {instanceID: 0}
   - coinPrefab: {fileID: 5447361869529283194, guid: 969b4f238552fd743907da753c39f2ee, type: 3}
   - ShieldPrefab: {fileID: 42001097660522831, guid: bbc1410b9596e7744a47d869479ec5a1, type: 3}
   - powerupSound: {fileID: 8300000, guid: 752ca85f206f14146942c3fcafbdd492, type: 3}
   - powerdownSound: {fileID: 8300000, guid: 86237706879f3c44db594d2c5cb1f7b3, type: 3}
+  - shootingSound: {fileID: 8300000, guid: 45bc46f9ad60e8c40b1e9ffdfb0832c1, type: 3}
+  - coinSound: {fileID: 8300000, guid: 90b3ebbc618813a44b27143d1d188ff7, type: 3}
+  - explosionSound: {fileID: 8300000, guid: ec48bc6fd0610e74090bfad745853ad5, type: 3}
   - audioPlayer: {instanceID: 0}
   - livesText: {instanceID: 0}
   - ScoreText: {instanceID: 0}

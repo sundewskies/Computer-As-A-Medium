@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 
 
@@ -33,6 +34,13 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI ScoreText;
     public TextMeshProUGUI powerupText;
 
+//ADDED HIGHSCORE STUFF & RESET BUTTON 
+ public TextMeshProUGUI HighScoreText;
+    private int highScore;
+
+
+
+
     public float horizontalScreenSize;
     public float verticalScreenSize;
 
@@ -41,9 +49,16 @@ public class GameManager : MonoBehaviour
 
     private bool gameOver;
 
-   // Start is called before the first frame update
+
+
+    // Start is called before the first frame update
     void Start()
     {
+        highScore = PlayerPrefs.GetInt("HighScore", 0);
+
+        HighScoreText.text = "High Score: " + highScore;
+
+
         horizontalScreenSize = 10f;
         verticalScreenSize = 6.5f;
         score = 0;
@@ -51,17 +66,24 @@ public class GameManager : MonoBehaviour
         gameOver = false;
         Instantiate(playerPrefab, transform.position, Quaternion.identity);
         CreateSky();
-        InvokeRepeating("CreateEnemy", 1, 2);
-        InvokeRepeating("CreateEnemyTwo", 5, 3);
+        InvokeRepeating("CreateEnemy", 2, 2);
+        InvokeRepeating("CreateEnemyTwo", 2, 3);
         InvokeRepeating("CreateCoin", 5, Random.Range(0.2f, 3.5f));
         StartCoroutine(SpawnPowerup());
         powerupText.text = "No powerups yet!";
+
+        restartText.SetActive(false);
+
+
+
+
+
 
     }
     // Update is called once per frame
     void Update()
     {
-      
+
     }
     void CreatePowerup()
     {
@@ -119,6 +141,7 @@ public class GameManager : MonoBehaviour
             default:
                 powerupText.text = "No powerups yet!";
                 break;
+
         }
     }
 
@@ -149,6 +172,16 @@ public class GameManager : MonoBehaviour
         score += earnedScore;
         Debug.Log("Score: " + score);
         ScoreText.text = "Score: " + score;
+        // Check if current score beats the high score
+        if (score > highScore)
+
+            highScore = score;
+
+        PlayerPrefs.SetInt("HighScore", highScore);
+        PlayerPrefs.Save();
+
+        HighScoreText.text = "High Score: " + highScore;
+
     }
 
     public void ChangeLivesText (int currentLives)
@@ -163,5 +196,10 @@ public class GameManager : MonoBehaviour
         gameOver = true;
         CancelInvoke();
         cloudMove = 0;
+
+    }
+    public void RestartGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

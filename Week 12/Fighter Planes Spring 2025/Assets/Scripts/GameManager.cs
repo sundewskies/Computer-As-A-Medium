@@ -66,7 +66,7 @@ public class GameManager : MonoBehaviour
         gameOver = false;
         Instantiate(playerPrefab, transform.position, Quaternion.identity);
         CreateSky();
-        InvokeRepeating("CreateEnemy", 2, 2);
+        InvokeRepeating("CreateEnemy", 1, 0);
         InvokeRepeating("CreateEnemyTwo", 2, 3);
         InvokeRepeating("CreateCoin", 5, Random.Range(0.2f, 3.5f));
         StartCoroutine(SpawnPowerup());

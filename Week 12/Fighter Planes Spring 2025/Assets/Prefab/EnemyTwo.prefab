@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3899741515993588465}
   m_Layer: 0
   m_Name: EnemyTwo
-  m_TagString: Untagged
+  m_TagString: EnemyWeapons
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -173,4 +173,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   explosionPrefab: {fileID: 1886710396827344234, guid: e8e63456aa1d9d240ab38a0453e59388, type: 3}
   bulletPrefab: {fileID: 8568965665149658710, guid: b1eed6253aa069845b0edf3f90db799d, type: 3}
-  shootingInterval: 2
+  shootInterval: 2
+  bulletSpeed: 5

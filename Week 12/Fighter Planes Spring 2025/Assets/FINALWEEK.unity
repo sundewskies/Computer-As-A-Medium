@@ -169,8 +169,6 @@ MonoBehaviour:
   livesText: {fileID: 999943548}
   ScoreText: {fileID: 1319772771}
   powerupText: {fileID: 437903558}
-  dodgeCount: 0
-  dodgeText: {fileID: 0}
   HighScoreText: {fileID: 1903367516}
   horizontalScreenSize: 0
   verticalScreenSize: 0

@@ -149,6 +149,12 @@ public class PlayerController : MonoBehaviour
                     break;
             }
         }
+        else if(whatDidIHit.tag == "EnemyWeapons")
+        {
+            gameManager.PlaySound(5);
+            Destroy(whatDidIHit.gameObject);
+            LoseALife();
+        }
     }
 
 

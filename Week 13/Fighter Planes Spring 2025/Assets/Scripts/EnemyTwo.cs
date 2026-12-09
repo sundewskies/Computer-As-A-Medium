@@ -51,8 +51,9 @@ public class EnemyTwo : MonoBehaviour
         bullet.tag = "EnemyWeapons";
         bullet.AddComponent<EnemyBullet>();
 
-        Vector2 direction = (player.position - transform.position).normalized;
-        bullet.transform.right = direction;
+        Vector2 direction = Vector2.down;
+
+        bullet.transform.up = direction;
 
         bullet.GetComponent<Rigidbody2D>().velocity = direction * bulletSpeed;
 

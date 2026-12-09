@@ -3,7 +3,9 @@ guid: 04fc8b4fbbb7e6441bb9de87f9118fe9
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - explosionPrefab: {fileID: 1886710396827344234, guid: e8e63456aa1d9d240ab38a0453e59388, type: 3}
+  - bulletPrefab: {fileID: 8568965665149658710, guid: b1eed6253aa069845b0edf3f90db799d, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

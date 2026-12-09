@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     public GameObject playerPrefab;
     public GameObject enemyOnePrefab;
     public GameObject enemyTwoPrefab;
+    public GameObject enemyThreePrefab;
     public GameObject cloudPrefab;
     public GameObject gameOverText;
     public GameObject restartText;
@@ -66,8 +67,9 @@ public class GameManager : MonoBehaviour
         gameOver = false;
         Instantiate(playerPrefab, transform.position, Quaternion.identity);
         CreateSky();
-        InvokeRepeating("CreateEnemy", 1, 0);
-        InvokeRepeating("CreateEnemyTwo", 2, 3);
+        InvokeRepeating("CreateEnemy", 1, 2);
+        InvokeRepeating("CreateEnemyTwo", 5, 3);
+        InvokeRepeating("CreateEnemyThree", 10, 5);
         InvokeRepeating("CreateCoin", 5, Random.Range(0.2f, 3.5f));
         StartCoroutine(SpawnPowerup());
         powerupText.text = "No powerups yet!";
@@ -107,6 +109,13 @@ public class GameManager : MonoBehaviour
     void CreateEnemyTwo()
     {
         Instantiate(enemyTwoPrefab, new Vector3(Random.Range(-horizontalScreenSize, horizontalScreenSize) * 0.9f, verticalScreenSize, 0), Quaternion.Euler(180, 0, 0));
+    }
+    void CreateEnemyThree()
+    {
+        if (GameObject.Find("EnemyThree(Clone)") == null)
+        {
+            Instantiate(enemyThreePrefab, new Vector3(Random.Range(-horizontalScreenSize, horizontalScreenSize) * 0.9f, verticalScreenSize, 0), Quaternion.Euler(180, 0, 0));
+        }
     }
 
     void CreateCoin()

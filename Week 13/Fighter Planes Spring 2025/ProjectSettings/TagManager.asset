@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Weapons
   - Powerup
+  - EnemyWeapons
   layers:
   - Default
   - TransparentFX
